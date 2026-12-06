@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moto-Trike Catanduanes Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+   
+:root{--green:#0B3323;--green2:#134E32;--lime:#5EEA8C;--yellow:#FFC83D;--light:#FFF8EC;--teal:#0E8C8C;--coral:#FF6B4A;--sand:#FFF3DC;--ink:#10231B}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--light);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo,.brand,.stat b,.tot{font-family:'Fraunces',serif!important}
+.topbar{background:linear-gradient(90deg,#5EEA8C,#37C6A3,#FFC83D);color:var(--green);padding:8px 5%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700}
+.topbar a{color:var(--green)}
+header{position:sticky;top:0;z-index:200;background:rgba(5,35,26,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:.3px;color:#fff;line-height:1.1}
+.logo img{width:52px;height:52px;border-radius:50%;border:2px solid var(--lime);box-shadow:0 0 0 4px rgba(94,234,140,.2);object-fit:cover;background:#fff}
+.logo b{display:block;font-weight:800}.logo .w{color:#fff;font-size:20px}.logo .g{color:var(--lime);font-size:12px;letter-spacing:2.5px}
+nav{display:flex;gap:2px;background:rgba(255,255,255,.07);padding:5px;border-radius:100px;border:1px solid rgba(255,255,255,.08)}
+nav button{color:rgba(255,255,255,.78);background:none;border:none;padding:9px 14px;border-radius:100px;font-weight:700;font-size:12px;letter-spacing:.6px;cursor:pointer;transition:.25s;white-space:nowrap}
+nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav button.active{color:#fff;background:linear-gradient(135deg,var(--teal),#2BB673);box-shadow:0 4px 14px rgba(14,140,140,.5)}
+.btn{background:linear-gradient(135deg,#FF8A4A,var(--coral));color:#fff;padding:12px 24px;border-radius:100px;font-weight:800;border:none;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px;box-shadow:0 8px 20px rgba(255,107,74,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,107,74,.5)}
+.btn.sm{padding:7px 15px;font-size:12px;box-shadow:0 4px 12px rgba(255,107,74,.3)}
+.btn.alt{background:#eef2ee;color:var(--green);box-shadow:none}
+.btn.wh{background:rgba(255,255,255,.95);color:var(--green);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.btn.gr{background:linear-gradient(135deg,var(--teal),#0B6E58);color:#fff;box-shadow:0 8px 20px rgba(14,140,140,.35)}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(5,35,26,.25),rgba(5,35,26,.55) 55%,rgba(5,35,26,.95)),var(--img-hero) center/cover,url('main3.webp') center/cover;min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:10px 10px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 9s ease-in-out infinite}
+.b1{width:340px;height:340px;background:var(--coral);top:-60px;left:-80px}
+.b2{width:380px;height:380px;background:var(--teal);bottom:-120px;right:-80px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.1)}}
+.hero-in{position:relative;z-index:2;max-width:900px}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1;font-weight:800;letter-spacing:-1px;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,#5EEA8C,#FFC83D,#FF8A4A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .brand{font-size:15px;letter-spacing:5px;margin-bottom:16px;font-weight:700}
+.tagline{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);color:#fff;display:inline-block;padding:7px 18px;border-radius:100px;font-weight:700;font-size:13px;margin-bottom:18px}
+.hero p.lead{max-width:640px;margin:20px auto 28px;font-size:18px;color:#e6f5ea}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);border-radius:18px;padding:14px 22px;text-align:left}
+.glass b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--yellow);line-height:1.1}
+.glass small{font-size:12px;color:#dff3e6;font-weight:600}
+.marq{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-top:3px solid var(--coral)}
+.marq-t{display:inline-block;animation:mq 45s linear infinite;font-weight:700;font-size:14px;letter-spacing:1px}
+.marq-t span{margin:0 18px}.marq-t i{color:var(--yellow);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:72px 5%;position:relative}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--coral);text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(32px,5vw,50px);color:var(--green);line-height:1.1;font-weight:800;letter-spacing:-.5px}
+.bgp h2{background:linear-gradient(90deg,#0B3323,#0E8C8C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h3.t{font-size:28px;color:var(--green);font-weight:700;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
+h3.t::before{content:"";width:8px;height:28px;border-radius:6px;background:linear-gradient(var(--coral),var(--yellow))}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 34px rgba(11,51,35,.09);border:1px solid rgba(11,51,35,.06);transition:.35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(11,51,35,.18)}
+.card img,.modal-box img{background:linear-gradient(135deg,#0E6B5A,#06281C)}
+.card img{width:100%;height:210px;object-fit:cover;cursor:pointer;transition:transform .6s}
+.card:hover img{transform:scale(1.08)}
+.card-body{padding:22px}
+.card-body h3{font-size:20px;color:var(--green)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.badge{background:linear-gradient(135deg,var(--green),#0E6B5A);color:var(--lime);padding:6px 14px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.8px;display:inline-block}
+.price{color:var(--coral);font-weight:800;margin:10px 0;font-size:17px}
+.spot-list{list-style:none;margin:12px 0}
+.spot-list li{background:#f4faf5;border:1px solid #e0eee3;padding:9px 13px;border-radius:12px;margin-bottom:7px;font-size:13px;font-weight:700;cursor:pointer;transition:.25s;display:flex;justify-content:space-between}
+.spot-list li:hover{background:linear-gradient(135deg,var(--teal),#0B6E58);color:#fff;transform:translateX(6px)}
+.spot-list li span{color:var(--teal);font-size:11px}.spot-list li:hover span{color:var(--yellow)}
+.extra-spots{font-size:12px;color:#7a8a80;margin:8px 0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
+.gallery img{width:100%;height:100%;border-radius:20px;object-fit:cover;cursor:pointer;transition:.4s;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.gallery img:nth-child(1),.gallery img:nth-child(4){grid-column:span 2}
+.gallery img:hover{transform:scale(1.03) rotate(-.6deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.tabs{display:flex;gap:10px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.tabs button{padding:10px 22px;border-radius:100px;border:1px solid #d9e6dc;background:#fff;font-weight:700;color:var(--green);cursor:pointer;transition:.25s}
+.tabs button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tabs button.active{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(14,140,140,.35)}
+.tw{overflow-x:auto;background:#fff;border-radius:20px;border:1px solid #e3eee3;box-shadow:0 8px 26px rgba(11,51,35,.07)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:linear-gradient(90deg,var(--green),#0E6B5A);color:#fff;text-align:left;padding:13px 16px;font-weight:700;letter-spacing:.5px;font-size:13px}
+td{padding:11px 16px;border-top:1px solid #eef4ee}
+td b{color:var(--teal);font-size:16px}
+tr:nth-child(even) td{background:#fafdfb}
+tr:hover td{background:#fff3ea}
+.about-img{position:relative;border-radius:30px;overflow:hidden;height:500px;border:6px solid #fff;box-shadow:0 26px 60px rgba(11,51,35,.25);transform:rotate(1.5deg)}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img div{position:absolute;bottom:0;left:0;right:0;padding:28px;background:linear-gradient(transparent,rgba(5,35,26,.95));color:#fff}
+.stat{background:#fff;padding:16px;border-radius:18px;text-align:center;border:1px solid #e6f0e6;box-shadow:0 6px 18px rgba(11,51,35,.06)}
+.stat b{display:block;font-size:30px;color:var(--coral);font-weight:800}
+.note{font-size:12px;color:#7a8a80;margin-top:8px}
+.list{padding-left:20px;font-size:14px;color:#3b4d43}.list li{margin:5px 0}.list li::marker{color:var(--coral)}
+.contact{background:linear-gradient(145deg,#06281C,#0B3F33 55%,#0E6B6B);color:#fff;border-radius:30px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.contact a{color:var(--lime)}.contact a.btn{color:#fff}
+.form{background:#fff;color:var(--ink);padding:26px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+label{font-size:12px;font-weight:800;color:var(--green);display:block;margin-top:13px;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #dbe6de;margin-top:4px;font-size:14px;background:#fbfefb;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,140,140,.15)}
+input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--coral)}
+.est{background:linear-gradient(135deg,#effaf2,#fff3ea);border:1px solid #cfeedb;border-radius:16px;padding:16px;margin-top:16px;font-size:14px}
+.est .tot{font-size:32px;color:var(--coral);line-height:1.1;margin-top:8px;font-weight:800}
+.pay{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 15px;margin-top:9px;font-size:13px}
+.bgp{background:radial-gradient(circle at 8% 0,rgba(255,107,74,.13),transparent 40%),radial-gradient(circle at 95% 25%,rgba(14,140,140,.16),transparent 42%),radial-gradient(circle at 20% 100%,rgba(255,200,61,.18),transparent 40%),var(--light)}
+.bgc{background:radial-gradient(circle at 15% 10%,rgba(255,107,74,.25),transparent 40%),radial-gradient(circle at 90% 90%,rgba(14,140,140,.35),transparent 45%),#06281C}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.tile{position:relative;border-radius:26px;overflow:hidden;height:360px;cursor:pointer;color:#fff;box-shadow:0 16px 40px rgba(11,51,35,.2)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tile:hover img{transform:scale(1.12)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,35,26,.92))}
+.tile div{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
+.tile h3{font-size:24px;line-height:1.1}.tile small{color:var(--lime);font-weight:700}
+.tile .from{display:inline-block;margin-top:10px;background:var(--coral);padding:5px 14px;border-radius:100px;font-size:12px;font-weight:800}
+.feat{background:#fff;border-radius:24px;padding:26px;border:1px solid rgba(11,51,35,.06);box-shadow:0 10px 30px rgba(11,51,35,.07);transition:.3s}
+.feat:hover{transform:translateY(-6px)}
+.feat .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:linear-gradient(135deg,#ffe9df,#fff3c9)}
+.feat:nth-child(even) .ic{background:linear-gradient(135deg,#d9f7ea,#d3f0f3)}
+.feat h3{font-size:19px;color:var(--green);margin-bottom:6px}.feat p{font-size:14px;color:#4b5f55}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px;counter-reset:s}
+.step{position:relative;background:linear-gradient(145deg,#06281C,#0E6B5A);color:#fff;border-radius:24px;padding:30px 26px}
+.step::before{counter-increment:s;content:counter(s);font-family:'Fraunces',serif;font-size:64px;font-weight:800;color:var(--yellow);opacity:.9;line-height:1;display:block}
+.step h3{font-size:20px;margin:6px 0}.step p{font-size:14px;color:#d6ecdf}
+.cta{margin:0 5% 70px;border-radius:32px;padding:54px 30px;text-align:center;color:#fff;background:linear-gradient(120deg,#FF6B4A,#FF9F4A 45%,#FFC83D);box-shadow:0 24px 60px rgba(255,107,74,.35)}
+.cta h2{color:#fff;-webkit-text-fill-color:#fff;font-size:clamp(30px,5vw,46px)}
+.cta p{margin:10px 0 22px;font-size:17px}
+.cta .btn{background:var(--green);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(5,25,18,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:999;padding:20px}
+.modal.active{display:flex}
+.modal-box{background:#fff;border-radius:26px;max-width:540px;width:100%;max-height:92vh;overflow:auto;animation:pop .35s cubic-bezier(.2,1.2,.4,1);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.modal-box img{width:100%;height:270px;object-fit:cover}
+.modal-body{padding:24px}
+footer{background:#041E15;color:#9ab8a8;padding:30px 5%;text-align:center;font-size:13px;border-top:4px solid var(--coral)}
+@media(max-width:1000px){.grid3,.grid2,.grid4,.contact,.ag,.steps{grid-template-columns:1fr!important}.tiles{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(1),.gallery img:nth-child(4){grid-column:auto}header{flex-wrap:wrap}nav{overflow:auto;max-width:100%;order:3;width:100%}.about-img{height:340px;transform:none}.contact{padding:24px}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tile{height:280px}}
+
+.bgp{--ov:.80}.bgc{--ov:.80}
+.bgp[class*="bg-"]{background:linear-gradient(rgba(255,248,236,var(--ov)),rgba(255,248,236,var(--ov))),var(--img) center/cover fixed,var(--light)}
+.bgc[class*="bg-"]{background:linear-gradient(rgba(6,40,28,var(--ov)),rgba(6,40,28,var(--ov))),var(--img) center/cover fixed,#06281C}
+.bg-home{--img:var(--img-home)}
+.bg-about{--img:var(--img-about);--ov:.90}
+.bg-tours{--img:var(--img-tours)}
+.bg-prices{--img:var(--img-prices)}
+.bg-destinations{--img:var(--img-destinations)}
+.bg-gallery{--img:var(--img-gallery)}
+.bg-services{--img:var(--img-services)}
+.bg-contact{--img:var(--img-contact)}
+@media(max-width:1000px){.bgp[class*="bg-"],.bgc[class*="bg-"]{background-attachment:scroll,scroll,scroll}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:1000;cursor:zoom-out}
+.lb.active{display:grid}.lb img{max-width:92vw;max-height:90vh;border-radius:14px}
+:root{--img-hero:none;--img-home:none;--img-about:none;--img-tours:none;--img-prices:none;--img-destinations:none;--img-gallery:none;--img-services:none;--img-contact:none}
+</style>
+</head>
+<body>
+<div class="topbar"><span>📍 Catanduanes • Virac Airport & San Andres Port</span><span>⏰ Daily 7AM-6PM • 💳 GCash / MariBank / Bank Transfer • 📞 <a id="tbPhone" href="#"></a></span></div>
+<header>
+<div class="logo"><img id="logoImg" src="" alt=""><div><b class="w">MOTO-TRIKE</b><b class="g">CATANDUANES ADVENTURE</b></div></div>
+<nav>
+<button onclick="showPage('home')" id="nav-home" class="active">HOME</button>
+<button onclick="showPage('about')" id="nav-about">ABOUT</button>
+<button onclick="showPage('tours')" id="nav-tours">TOURS</button>
+<button onclick="showPage('prices')" id="nav-prices">PRICE LIST</button>
+<button onclick="showPage('destinations')" id="nav-destinations">DESTINATIONS</button>
+<button onclick="showPage('gallery')" id="nav-gallery">GALLERY</button>
+<button onclick="showPage('services')" id="nav-services">SERVICES</button>
+<button onclick="showPage('contact')" id="nav-contact">CONTACT</button>
+</nav>
+<button onclick="showPage('contact')" class="btn">BOOK NOW</button>
+</header>
+ 
+<div id="page-home" class="page active"><div class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="hero-in"><div class="brand"><span style="color:#fff">MOTO-TRIKE</span> <span style="color:var(--lime)">CATANDUANES ADVENTURE</span></div><div class="tagline">The Happy Island of the Philippines</div><h1>Your next <em>adventure</em> starts here.</h1><p class="lead">Discover Catanduanes, Experience the Adventure! Guided tours, comfortable rides, drone shots, and unforgettable island experiences.</p><div class="cta-row"><button onclick="showPage('tours')" class="btn">Explore Tours →</button><button onclick="showPage('prices')" class="btn wh">View Price List</button></div><div class="hero-stats"><div class="glass"><b>4</b><small>Tour Packages</small></div><div class="glass"><b>from ₱1,600</b><small>per person</small></div><div class="glass"><b>7AM – 6PM</b><small>Open daily</small></div></div></div></div>
+<div class="marq"><div class="marq-t" id="marq"></div></div>
+<section class="bgp bg-home"><div style="text-align:center"><span class="eyebrow">Choose your adventure</span><h2>Four ways to see Catanduanes</h2></div><div class="tiles" id="homeTiles"></div></section>
+<section class="bgp bg-home" style="padding-top:0"><div style="text-align:center"><span class="eyebrow">Why travel with us</span><h2>Made for students, families & barkadas</h2></div>
+<div class="grid4" style="margin-top:30px"><div class="feat reveal"><div class="ic">💸</div><h3>All-in pricing</h3><p>Entrance, environmental and local guide fees are already included in the per-person rate.</p></div><div class="feat reveal"><div class="ic">🛺</div><h3>Pick your ride</h3><p>Motorcycle, tricycle, private car or tourist van — whichever fits your group.</p></div><div class="feat reveal"><div class="ic">🚁</div><h3>Drone shots</h3><p>Add unlimited drone shots for your group and take home epic photos and videos.</p></div><div class="feat reveal"><div class="ic">📲</div><h3>Easy booking</h3><p>Choose your pax, send your inquiry, and pay via GCash, MariBank or bank transfer.</p></div></div></section>
+<section class="bgp bg-home" style="padding-top:0"><div style="text-align:center"><span class="eyebrow">How to book</span><h2>3 simple steps</h2></div>
+<div class="steps"><div class="step reveal"><h3>Pick your tour & pax</h3><p>Open the Price List, choose your tour and click your group size.</p></div><div class="step reveal"><h3>Send your inquiry</h3><p>Message us on Facebook, email, call or text. We confirm availability.</p></div><div class="step reveal"><h3>Pay & enjoy</h3><p>Pay through GCash, MariBank or bank transfer, then enjoy the island!</p></div></div></section>
+<div class="cta reveal"><h2>Ready for your Catanduanes adventure?</h2><p>Advance reservation is recommended. Groups of 13+ get a customized quotation.</p><button class="btn" onclick="showPage('contact')">Book Now →</button></div></div>
+ 
+ 
+<div id="page-about" class="page"><section class="bgp bg-about"><div class="ag" style="display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center"><div><span class="badge">LOCAL TOURISM SERVICE • CATANDUANES</span><h2 style="margin-top:14px">We Help You Discover<br>Catanduanes, Experience<br>The Adventure!</h2><p style="margin-top:14px;color:#555">Explore the beauty of Catanduanes with our guided tours, comfortable transportation, and unforgettable island experiences. Whether you're traveling solo, as a couple, with family, or with a large group, we are ready to help.</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px"><div class="stat"><b>4</b><small><strong>Tour Packages</strong></small></div><div class="stat"><b>1-12+</b><small><strong>Pax Welcome</strong></small></div><div class="stat"><b>7AM-6PM</b><small><strong>Daily</strong></small></div></div>
+<div class="grid2" style="margin-top:26px"><div class="card reveal" style="padding:20px;background:var(--green);color:#fff"><h3 style="color:var(--lime);font-family:'Fraunces';font-weight:400;font-size:24px">Our Mission</h3><p style="font-size:13px;margin-top:6px">Provide safe, convenient, memorable experiences promoting the natural beauty of Catanduanes.</p></div><div class="card reveal" style="padding:20px"><h3 style="color:var(--green);font-family:'Fraunces';font-weight:400;font-size:24px">Why Choose Us?</h3><p style="font-size:13px;margin-top:6px">Honest per-person pricing<br>Local guides<br>Motorcycle / Trike / Car / Van<br>GCash, MariBank, Bank</p></div></div></div>
+<div class="about-img"><img id="aboutImg" src="" alt=""><div><h3 style="font-family:'Fraunces';font-size:30px;font-weight:400">REAL PEOPLE. REAL ADVENTURES.</h3></div></div></div>
+<div style="margin-top:30px;text-align:center"><button onclick="showPage('tours')" class="btn">Explore Tours →</button> <button onclick="showPage('contact')" class="btn wh">Book Now</button></div></section></div>
+ 
+<div id="page-tours" class="page"><section class="bgp bg-tours"><h2 style="text-align:center">Our Tour Packages</h2><p style="text-align:center;color:#555;margin-top:6px">Click any stop to see details. All prices are per person.</p>
+<div class="tabs" id="tourTabs"></div>
+<div class="grid2" id="tourCards"></div>
+<div id="tour-detail" style="display:none;margin-top:28px" class="card reveal"><div class="card-body" id="tour-detail-body"></div></div></section></div>
+ 
+<div id="page-prices" class="page"><section class="bgp bg-prices"><h2 style="text-align:center">Official Tour Packages & Price List</h2><p style="text-align:center;color:#555;margin-top:6px">All prices are per person, based on the selected vehicle and number of passengers. Click <b>Book</b> on your group size to continue to booking.</p>
+<div class="tabs" id="priceTabs"></div><div id="priceBody"></div></section></div>
+ 
+<div id="page-destinations" class="page"><section class="bgp bg-destinations"><h2>Destinations</h2><p style="color:#666">Click to see details</p><div class="grid3" id="destGrid" style="margin-top:20px"></div></section></div>
+ 
+<div id="page-gallery" class="page"><section class="bgp bg-gallery"><h2>Photo Gallery</h2><p style="color:#666">Click photo to enlarge</p><div class="tabs" id="galTabs"></div><div class="gallery" id="galGrid"></div><p class="note" style="text-align:center">Click a photo to view it bigger.</p></section></div>
+ 
+<div id="page-services" class="page"><section class="bgp bg-services"><div style="text-align:center"><span class="badge">TRANSPORT & ADD-ONS</span><h2 style="margin-top:10px">Services Made For Every Traveler</h2></div>
+<div class="grid4" style="margin-top:26px">
+<div class="card card-body reveal"><h3>🏍️ Motorcycle</h3><p style="font-size:13px;color:#666">Solo (1 pax)</p></div>
+<div class="card card-body reveal"><h3>🛺 Tricycle</h3><p style="font-size:13px;color:#666">2–4 pax</p></div>
+<div class="card card-body reveal"><h3>🚗 Private Car</h3><p style="font-size:13px;color:#666">1–6 pax</p></div>
+<div class="card card-body reveal"><h3>🚐 Tourist Van</h3><p style="font-size:13px;color:#666">7–12 pax</p></div></div>
+<div class="grid2" style="margin-top:24px"><div class="card card-body reveal"><h3>🚁 Unlimited Drone Shots</h3><p style="font-size:13px;color:#666">Optional add-on per group, per day.</p></div><div class="card card-body reveal"><h3>🏨 Accommodation</h3><p style="font-size:13px;color:#666">Optional, per person per night. Subject to availability.</p></div></div>
+<div style="text-align:center;margin-top:26px"><button class="btn" onclick="showPage('prices')">See Full Price List</button> <button class="btn wh" onclick="showPage('contact')">Book Now</button></div></section></div>
+ 
+<div id="page-contact" class="page"><section class="bgc bg-contact"><div style="text-align:center"><h2 style="color:#fff">Book Your Catanduanes Adventure!</h2><p style="color:#cfe8d6">Advance reservation is recommended. Message us for inquiries and reservations.</p></div>
+<div style="margin-top:30px" class="contact"><div>
+<h2 style="color:var(--lime);font-size:40px">Contact & Payment</h2><br>
+<p>📞 Call / Text: <a id="cPhone" href="#"></a><br>✉️ Gmail: <a id="cMail" href="#"></a><br>💬 Facebook: <a id="cFb" href="#" target="_blank">Moto-Trike Catanduanes Adventure</a><br>⏰ Daily 7AM-6PM<br>📍 From Virac Airport & San Andres Port</p>
+<div style="margin-top:14px"><a class="btn sm" id="bCall" href="#">📞 Call</a> <a class="btn sm" id="bText" href="#">💬 Text</a> <a class="btn sm" id="bMail" href="#">✉️ Email</a> <a class="btn sm" id="bFb" href="#" target="_blank">Facebook</a></div>
+<h3 style="margin-top:24px;color:var(--lime)">How to pay</h3><p style="font-size:13px;margin-top:4px">After you send your inquiry, we confirm availability and send the payment instructions. Accepted:</p><div id="payBox"></div>
+<p style="font-size:12px;margin-top:12px;color:#cfe8d6">Prices are subject to confirmation upon inquiry and availability. Schedules may change depending on weather, sea conditions, and local advisories.</p></div>
+<div class="form"><h3 style="color:var(--green)">Booking / Inquiry</h3>
+<label>Tour</label><select id="fTour" onchange="fillOpts()"></select>
+<label>Vehicle & number of passengers</label><select id="fOpt" onchange="calc()"></select>
+<label>Name</label><input id="fName" placeholder="Your name">
+<label>Contact number</label><input id="fNum" placeholder="09XX XXX XXXX">
+<label>Tour date / pickup place</label><input id="fDate" placeholder="e.g. Dec 20, Virac Airport">
+<label><input type="checkbox" id="fDrone" onchange="calc()">Add Unlimited Drone Shots</label>
+<label>Accommodation nights (0 = none)</label><input id="fNights" type="number" min="0" value="0" oninput="calc()">
+<label>Message</label><textarea id="fMsg" rows="2" placeholder="Other requests"></textarea>
+<div class="est" id="est"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn gr" onclick="send('fb')">Send via Messenger</button><button class="btn" onclick="send('mail')">Send via Gmail</button></div>
+<p class="note">Estimate only. Final price is confirmed upon inquiry.</p></div></div></section></div>
+ 
+<div id="spotModal" class="modal" onclick="closeSpot()"><div class="modal-box" onclick="event.stopPropagation()"><img id="modalImg" src="" alt=""><div class="modal-body"><h2 id="modalTitle" style="font-size:32px"></h2><p id="modalDesc" style="color:#555;font-size:14px;margin-top:8px"></p><p id="modalTour" class="note"></p><br><button class="btn" style="width:100%" id="modalBook">See Prices & Book →</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="closeSpot()">Close</button></div></div></div>
+ 
+<div class="lb" id="lb" onclick="this.classList.remove('active')"><img id="lbImg" alt=""></div>
+ 
+<footer>© 2026 Moto-Trike Catanduanes Adventure • Discover Catanduanes, Experience the Adventure!</footer>
+ 
+<script>
+// ===== SETTINGS: palitan ng totoong info ng owner =====
+const CFG={phone:'0963 152 9942',email:'kennethtabiostabo@gmail.com',fb:'Moto-Trike Catanduanes Adventure',
+ pay:[['GCash','Account name • 09XX XXX XXXX'],['MariBank','Account name • Account number'],['Bank Transfer','Bank • Account name • Account number']]};
+ 
+ 
+// =====================================================================
+//  MGA PICTURE — DITO MO MANO-MANONG ILALAGAY ANG LAHAT NG IMAGE PATH
+//  Isulat ang path/pangalan ng file sa loob ng '' (halimbawa 'images/bato.jpg').
+//  Kapag '' (walang laman), walang lalabas na picture (green box lang).
+// =====================================================================
+const PIC={
+ logo:'Screenshot 2026-11-05 230009.png',   // logo sa taas
+ about:'realpipadvent.jpg',                  // picture sa About page
+ // 4 tiles sa Home at cover ng bawat tour sa Tours page
+ tiles:{
+  west:'tour-west.jpg.jpg',
+  east:'Binurong.jpg',
+  north:'tuwadtuwadan.jpg',
+  caramoan:'caramoan.jpg'
+ },
+ // Background ng bawat page
+ bg:{hero:'main3.webp',home:'',about:'',tours:'',prices:'',destinations:'',gallery:'',services:'',contact:''},
+ // Picture ng bawat spot (popup, Destinations). Isulat sa pagitan ng ''
+ spots:{
+  'Happy Island Arc':'landmarkofcatanduanes.jpg',
+  'Museo de Catanduanes':'museodecatanduanes.jpg.',
+  'Mamangal White Sand Beach':'mamangal.jpg',
+  'Batag Natural Arc':'batagnaturalarc.jpg',
+  'Jesus Face Rock Formation':'jesusfacerockformation.jpg',
+  'Twin Rock Beach Resort':'twinrock.jpg',
+  'Maribina Falls':'maribina.webp',
+  'Bato Church':'images/tour-west.jpg.jpg',
+  'Batalay Mangrove Eco Park':'batalaymangrove.jpg',
+  'Sacahon Beach':'sacahonbeach.jpg',
+  'Bote Lighthouse':'botelighthoouse.png',
+  'Binurong Point':'Binurong.jpg',
+  'Balacay Point':'balacaypoint.jpg',
+  'Stanza Benedicto':'stanzadebenedicto.jpg',
+  'Puraran Beach':'Puraran beach.jpg',
+  'Bahaw Falls':'bahawfalls.jpg',
+  'Nahulugan Falls':'nahuluganfalls.jpg',
+  'Nupa Green/Blue Lagoon':'nupagreenlagoon.jpg',
+  'ENN Infinity Pool':'enninfitypool.jpg',
+  'Tagbak River':'tagbakriver.jpg',
+  'Summit View Deck':'summitviewviga.jpg',
+  'Fertility Islet':'buto.jpg',
+  'Catanduanes Half Way Resort':'halfwayresort.jpg',
+  'Hiyop Highlands':'hiyop.jpg',
+  'Cagnipa Rolling Hills':'cagnipa.jpg',
+  'Tuwad-Tuwadan Blue Lagoon':'tuwadtuwadan.jpg',
+  'Muraw Beach':'muraw.jpg',
+  'Carangyan Beach Resort':'carangyan.jpg',
+  'Luhos Islands':'luhos.jpg',
+  'Tinago Islands':'tinagoisland.jpg',
+  'Matukad Islands':'matukadisland.jpg',
+  'Kabalanga Islands':'kabalangaisland.jpg',
+  'Minalahos Islands':'minalahosisland.jpg',
+  'Kayak Islands':'kayakisland.jpg',
+  'Pitogo Islands':'pitogoisland.jpg',
+  'Katanhawan Islands':'katanhawaan.jpg',
+ },
+ // GALLERY: isang linya = isang picture.  k = west / east / north / caramoan
+ gallery:[
+  {src:'tour-west.jpg.jpg',k:'west'},
+  {src:'Binurong.jpg',k:'east'},
+  {src:'tuwadtuwadan.jpg',k:'north'},
+  {src:'caramoan.jpg',k:'caramoan'},
+  {src:'museodecatanduanes.jpg.',k:'west'},
+  {src:'mamangal.jpg',k:'west'},
+  {src:'batagnaturalarc.jpg',k:'west'},
+  {src:'jesusfacerockformation.jpg',k:'west'},
+  {src:'twinrock.jpg',k:'west'},
+  {src:'maribina.webp',k:'west'},
+  {src:'batalaymangrove.jpg',k:'west'},
+  {src:'sacahonbeach.jpg',k:'west'},
+  {src:'botelighthoouse.png',k:'west'},
+  {src:'balacaypoint.jpg',k:'east'},
+  {src:'stanzadebenedicto.jpg',k:'east'},
+  {src:'Puraran beach.jpg',k:'east'},
+  {src:'bahawfalls.jpg',k:'east'},
+  {src:'nahuluganfalls.jpg',k:'east'},
+  {src:'nupagreenlagoon.jpg',k:'east'},
+  {src:'enninfitypool.jpg',k:'east'},
+  {src:'tagbakriver.jpg',k:'north'},
+  {src:'buto.jpg',k:'north'},
+  {src:'halfwayresort.jpg',k:'north'},  
+  {src:'hiyop.jpg',k:'north'},  
+  {src:'cagnipa.jpg',k:'north'},  
+  {src:'tuwadtuwadan.jpg',k:'north'},  
+  {src:'muraw.jpg',k:'north'},  
+  {src:'carangyan.jpg',k:'north'},  
+  {src:'luhos.jpg',k:'caramoan'},  
+  {src:'tinagoisland.jpg',k:'caramoan'},  
+  {src:'matukadisland.jpg',k:'caramoan'},  
+  {src:'kabalangaisland.jpg',k:'caramoan'},  
+  {src:'minalahosisland.jpg',k:'caramoan'},  
+  {src:'kayakisland.jpg',k:'caramoan'},  
+  {src:'pitogoisland.jpg',k:'caramoan'},  
+  {src:'katanhawaan.jpg',k:'caramoan'},  
+
+  // {src:'images/gallery/bago1.jpg',k:'west'},
+  // {src:'images/gallery/bago2.jpg',k:'east'},
+ ]
+};
+ 
+// ===== DATA =====
+const FB=["photo-1506744038136-46273834b3fb","photo-1507525428034-b723cf961d3e","photo-1520250497591-112f2f40a3f4","photo-1519046904884-53103b34f59d","photo-1533105079780-92b9be482077"];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const peso=n=>'₱'+n.toLocaleString();
+const T={
+west:{title:'West Tour',sub:'Virac to Bato',tag:'Discover wonders',spots:[
+['Happy Island Arc','The Happy Island welcome landmark in Virac — a must-photo stop.'],
+['Museo de Catanduanes','Learn the history and culture of the island.'],
+['Mamangal White Sand Beach','White sand beach, great for a relaxing stop.'],
+['Batag Natural Arc','Natural rock arch formation. Best seen at low tide.'],
+['Jesus Face Rock Formation','Popular rock formation and photo stop.'],
+['Twin Rock Beach Resort','Beach resort with its famous twin rock formations.'],
+['Maribina Falls','Refreshing waterfall. Bring extra clothes if you want to swim.'],
+['Bato Church','St. John the Baptist Church, a centuries-old church of coral stone.'],
+['Batalay Mangrove Eco Park','Mangrove eco park with nature views.'],
+['Sacahon Beach','Beach stop for photos and a short swim.'],
+['Bote Lighthouse','Scenic lighthouse with ocean views.']],
+rates:[['Motorcycle',[[1,3500]]],['Tricycle',[[2,2800],[3,2200],[4,1900]]],['Private Car',[[1,6000],[2,3500],[3,2700],[4,2300],[5,2300],[6,2100]]],['Tourist Van',[[7,2100],[8,2000],[9,1900],[10,1800],[11,1700],[12,1600]]]]},
+east:{title:'East Tour',sub:'Baras to Gigmoto',tag:'Where land meets ocean',spots:[
+['Binurong Point','Iconic cliffs with sweeping ocean views. Wear comfy shoes; it can be windy.'],
+['Balacay Point','Scenic coastal viewpoint on the east side.'],
+['Stanza Benedicto','Scenic stop along the east tour route.'],
+['Puraran Beach','Famous surf beach known for its big waves.'],
+['Bahaw Falls','Waterfall stop for nature lovers.'],
+['Nahulugan Falls','Waterfall stop with a refreshing atmosphere.'],
+['Nupa Green/Blue Lagoon','Lagoon with green-blue water. Bring extra clothes.'],
+['ENN Infinity Pool','Infinity pool with a relaxing view.']],
+rates:[['Motorcycle',[[1,4300]]],['Tricycle',[[2,2800],[3,2300],[4,2000]]],['Private Car',[[1,7000],[2,3800],[3,2900],[4,2500],[5,2500],[6,2200]]],['Tourist Van',[[7,2200],[8,2100],[9,2000],[10,1900],[11,1800],[12,1700]]]]},
+north:{title:'North Tour',sub:'360° Catanduanes',tag:'Find your paradise',spots:[
+['Tagbak River','Peaceful river stop.'],
+['Summit View Deck','Viewing deck with panoramic scenery.'],
+['Fertility Islet','Small islet known locally as Fertility Islet.'],
+['Catanduanes Half Way Resort','Rest stop resort along the North route.'],
+['Hiyop Highlands','Highland viewpoint with cool breeze and wide landscape.'],
+['Cagnipa Rolling Hills','Green rolling hills overlooking the ocean.'],
+['Tuwad-Tuwadan Blue Lagoon','Natural blue lagoon with turquoise water.'],
+['Muraw Beach','Quiet beach stop.'],
+['Carangyan Beach Resort','Beach resort for swimming and rest.']],
+rates:[['Motorcycle',[[1,5000]]],['Private Car',[[1,9000],[2,4500],[3,3400],[4,2800],[5,2700],[6,2400]]],['Tourist Van',[[7,2500],[8,2300],[9,2200],[10,2100],[11,2000],[12,1900]]]]},
+caramoan:{title:'Caramoan Island Hopping',sub:'Call time 5:00 AM',tag:'Island adventure',spots:[
+['Luhos Islands','Island stop for swimming and photos.'],
+['Tinago Islands','Island stop in the Caramoan group.'],
+['Matukad Islands','Island stop in the Caramoan group.'],
+['Kabalanga Islands','Island stop in the Caramoan group.'],
+['Minaluhos Islands','Island stop in the Caramoan group.'],
+['Kayak Islands','Island stop in the Caramoan group.'],
+['Pitogo Islands','Island stop in the Caramoan group.'],
+['Katanhawan Islands','Island stop in the Caramoan group.']],
+note:'Call time: 5:00 AM. Swimming is allowed, subject to weather and local conditions. Island stops are subject to accessibility, weather, and local regulations. Rates for 11–12 pax are subject to confirmation of boat capacity and transportation. Additional boat charges may apply if another boat is required.',
+rates:[['Solo Service',[[1,7500]]],['Tricycle + Boat',[[2,4500],[3,3400]]],['Private Car + Boat',[[4,3300],[5,2800],[6,2500]]],['Tourist Van + Boat',[[7,2800],[8,2600],[9,2400],[10,2300],[11,2200],[12,2100]]]]}
+};
+const DRONE=[['1–2 pax',2000],['3–5 pax',3000],['6–10 pax',4000],['More than 10 pax',5000]];
+const ACC=[['1 pax',1200],['2 pax',750],['3 pax',650],['4 pax',600],['5 pax',550],['6 pax',500],['7–8 pax',450],['9–10 pax',400],['11–12 pax',350]];
+const droneP=p=>p<=2?2000:p<=5?3000:p<=10?4000:5000;
+const accP=p=>[1200,750,650,600,550,500,450,450,400,400,350,350][Math.min(p,12)-1];
+const GROUP=[['1–12 pax','Published Price List'],['13–15 pax','Customized Group Rate'],['16–20 pax','Customized Group Rate'],['21–24 pax','Customized Group Rate'],['25 pax and above','Special Group Package – Request a Quotation']];
+const INCL=['Selected transportation service','Driver','Fuel','Parking fees','Service fee','Entrance fees','Environmental fees','Local tour guide fee'];
+const REM=['Advance reservation is recommended.','Tour schedules and destinations may change depending on weather, sea conditions, and local advisories.','Personal expenses, meals, and other services not listed as inclusions are not covered.','Prices are subject to confirmation upon inquiry and availability.','For groups exceeding 12 passengers, please request a customized quotation.'];
+const rows=k=>T[k].rates.flatMap(([v,a])=>a.map(([p,c])=>({v,p,c})));
+const SP={};Object.entries(T).forEach(([k,t])=>t.spots.forEach(([n,d],i)=>{SP[n]={d,k,i};}));
+ 
+// ===== HELPERS =====
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+// Photo lookup: images/<spot-name>.jpg  (e.g. images/binurong-point.jpg). Falls back to a stock photo.
+const imgTag=(n,extra='')=>`<img ${extra} alt="${esc(n)}" src="${esc(PIC.spots[n]||'images/'+slug(n)+'.jpg')}" onerror="this.onerror=null;this.alt='';this.removeAttribute('src')">`;
+const li=n=>`<li data-spot="${esc(n)}">${esc(n)} <span>→ View</span></li>`;
+const digits=CFG.phone.replace(/[^\d+]/g,'');
+ 
+// ===== RENDER =====
+function renderTours(f='all'){
+ $('tourTabs').innerHTML=[['all','All Tours'],...Object.entries(T).map(([k,t])=>[k,t.title])].map(([k,l])=>`<button class="${k===f?'active':''}" onclick="renderTours('${k}')">${l}</button>`).join('');
+ $('tourCards').innerHTML=Object.entries(T).filter(([k])=>f==='all'||k===f).map(([k,t])=>{
+  const min=Math.min(...rows(k).map(r=>r.c));
+  return `<div class="card reveal"><div style="height:210px;overflow:hidden;background:linear-gradient(135deg,#0E6B5A,#06281C)"><img src="${esc(PIC.tiles[k])}" alt="${t.title}" onclick="openDetail('${k}')" onerror="this.onerror=null;this.alt='';this.removeAttribute('src')"></div><div class="card-body"><span class="badge">${t.title.toUpperCase()} • ${t.spots.length} ${k==='caramoan'?'Islands':'Stops'}</span><h3 style="margin-top:8px">${t.sub} — ${t.tag}</h3><ul class="spot-list">${t.spots.slice(0,3).map(s=>li(s[0])).join('')}</ul><p class="extra-spots">+ ${t.spots.slice(3).map(s=>s[0]).join(', ')}</p><div class="price">From ${peso(min)} / person</div><button class="btn" onclick="openDetail('${k}')">Itinerary</button> <button class="btn gr" onclick="showPrices('${k}')">Price List</button></div></div>`;}).join('');
+ $('tour-detail').style.display='none';
+}
+function openDetail(k){const t=T[k],h=Math.ceil(t.spots.length/2),c=a=>`<ul class="spot-list">${a.map(s=>li(s[0])).join('')}</ul>`;
+ $('tour-detail-body').innerHTML=`<h2>${t.title} – ${t.sub}</h2><div class="grid2" style="gap:10px;margin-top:12px">${c(t.spots.slice(0,h))}${c(t.spots.slice(h))}</div>${t.note?`<p class="note">${t.note}</p>`:''}<br><button class="btn" onclick="showPrices('${k}')">See Prices & Book</button> <button class="btn alt" onclick="$('tour-detail').style.display='none'">Close</button>`;
+ $('tour-detail').style.display='block';$('tour-detail').scrollIntoView({behavior:'smooth'});}
+function showPrices(k){showPage('prices');renderPrices(k);}
+function renderPrices(k='west'){
+ $('priceTabs').innerHTML=Object.entries(T).map(([key,t])=>`<button class="${key===k?'active':''}" onclick="renderPrices('${key}')">${t.title}</button>`).join('');
+ const t=T[k],r=rows(k);
+ const tbl=(h,b)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${b}</table></div>`;
+ $('priceBody').innerHTML=`<h3 class="t">${t.title} – ${t.sub}</h3><p style="font-size:14px;color:#555">${t.spots.map(s=>s[0]).join(' • ')}</p>
+ <div style="margin-top:14px">${tbl(['Vehicle','Pax','Price per Person',''],r.map((x,i)=>`<tr><td>${x.v}</td><td>${x.p}</td><td><b>${peso(x.c)}</b></td><td><button class="btn sm" onclick="bookRow('${k}',${i})">Book ${x.p} pax →</button></td></tr>`).join(''))}</div>
+ ${t.note?`<p class="note">${t.note}</p>`:''}
+ <h3 class="t">Package Inclusions</h3><ul class="list">${INCL.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">The combined Entrance Fee, Environmental Fee, and Local Tour Guide Fee is ₱1,000 per person, per tour, already included in the published prices.</p>
+ <div class="grid2"><div><h3 class="t">Optional: Unlimited Drone Shots</h3>${tbl(['Guests','Price per Group / Day'],DRONE.map(d=>`<tr><td>${d[0]}</td><td>${peso(d[1])}</td></tr>`).join(''))}<p class="note">Subject to weather, location restrictions, and flight safety.</p></div>
+ <div><h3 class="t">Optional: Accommodation</h3>${tbl(['Guests','Per Person / Night'],ACC.map(d=>`<tr><td>${d[0]}</td><td>${peso(d[1])}</td></tr>`).join(''))}<p class="note">Subject to room availability. Final rates may vary depending on the accommodation selected.</p></div></div>
+ <h3 class="t">Customized Group Rates</h3>${tbl(['Group Size','Pricing'],GROUP.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join(''))}
+ <p class="note">Additional vehicles or boats may be needed. Final pricing depends on transportation, boat capacity, itinerary, and inclusions.</p><br><button class="btn gr" onclick="bookRow('${k}',-1)">Request a group quotation</button>
+ <h3 class="t">Important Reminders</h3><ul class="list">${REM.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+function renderDest(){const d=['Binurong Point','Batag Natural Arc','Tuwad-Tuwadan Blue Lagoon','Puraran Beach','Bato Church','Cagnipa Rolling Hills'];
+ $('destGrid').innerHTML=d.map(n=>`<div class="card reveal"><div style="height:210px;overflow:hidden;background:linear-gradient(135deg,#0E6B5A,#06281C)">${imgTag(n,`data-spot="${esc(n)}"`)}</div><div class="card-body"><h3>${n}</h3><small style="color:#888">${T[SP[n].k].title}</small><br><button class="btn sm" style="margin-top:10px" data-spot="${esc(n)}">View Spot →</button></div></div>`).join('');}
+function renderGallery(f='all'){
+ $('galTabs').innerHTML=[['all','All'],...Object.entries(T).map(([k,t])=>[k,t.title])].map(([k,l])=>`<button class="${k===f?'active':''}" onclick="renderGallery('${k}')">${l}</button>`).join('');
+ $('galGrid').innerHTML=PIC.gallery.filter(x=>x.src&&(f==='all'||x.k===f)).map(x=>`<img src="${esc(x.src)}" alt="" data-big="${esc(x.src)}" onerror="this.remove()">`).join('');
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-big]');if(g){$('lbImg').src=g.dataset.big;$('lb').classList.add('active');}});
+ 
+// ===== NAV / MODAL =====
+function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+p).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));const b=$('nav-'+p);if(b)b.classList.add('active');
+ if(p==='prices'&&!$('priceBody').innerHTML)renderPrices('west');window.scrollTo(0,0);setTimeout(obs,30);}
+let curTour='west';
+function openSpot(n){const s=SP[n];if(!s)return;$('modalTitle').innerText=n;$('modalDesc').innerText=s.d;
+ $('modalImg').outerHTML=imgTag(n,'id="modalImg"');$('modalTour').innerText='Part of the '+T[s.k].title+' • Inclusions: driver, fuel, parking, entrance, environmental & guide fees.';
+ curTour=s.k;$('spotModal').classList.add('active');}
+function closeSpot(){$('spotModal').classList.remove('active');}
+$('modalBook').onclick=()=>{closeSpot();showPrices(curTour);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot();});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-spot]');if(el)openSpot(el.dataset.spot);});
+ 
+// ===== BOOKING =====
+function fillOpts(sel){const k=$('fTour').value,r=rows(k);
+ $('fOpt').innerHTML=r.map((x,i)=>`<option value="${i}">${x.v} • ${x.p} pax — ${peso(x.c)}/person</option>`).join('')+'<option value="-1">13 pax or more (request quotation)</option>';
+ if(sel!==undefined)$('fOpt').value=sel;calc();}
+function bookRow(k,i){showPage('contact');$('fTour').value=k;fillOpts(String(i));}
+function state(){const k=$('fTour').value,i=+$('fOpt').value,n=Math.max(0,+$('fNights').value||0),d=$('fDrone').checked;
+ if(i<0)return{k,quote:true,n,d};const x=rows(k)[i];
+ const tour=x.c*x.p,dr=d?droneP(x.p):0,ac=n*accP(x.p)*x.p;return{k,x,tour,dr,ac,n,d,total:tour+dr+ac};}
+function calc(){const s=state();$('est').innerHTML=s.quote?'<b>Group of 13+ pax:</b> please send your inquiry for a customized quotation.':
+ `Tour: ${peso(s.x.c)} × ${s.x.p} pax = <b>${peso(s.tour)}</b>${s.d?`<br>Drone shots: <b>${peso(s.dr)}</b>`:''}${s.n?`<br>Accommodation: ${peso(accP(s.x.p))} × ${s.x.p} pax × ${s.n} night(s) = <b>${peso(s.ac)}</b>`:''}<div class="tot">Estimated Total: ${peso(s.total)}</div>`;}
+function send(how){const s=state(),name=$('fName').value.trim(),num=$('fNum').value.trim();
+ if(!name||!num){alert('Please enter your name and contact number.');return;}
+ const t=T[s.k].title;let m=`Hi Moto-Trike Catanduanes Adventure! I'd like to book the ${t}.\n`;
+ m+=s.quote?'Group size: 13+ pax (quotation request)\n':`Vehicle: ${s.x.v}\nPax: ${s.x.p}\nTour price: ${peso(s.x.c)}/person\n`;
+ if(s.d)m+='Add-on: Drone shots\n';if(s.n)m+=`Accommodation: ${s.n} night(s)\n`;
+ if(!s.quote)m+=`Estimated total: ${peso(s.total)}\n`;
+ m+=`Date/Pickup: ${$('fDate').value}\nName: ${name}\nContact: ${num}\nMessage: ${$('fMsg').value}`;
+ if(how==='mail')location.href=`mailto:${CFG.email}?subject=${encodeURIComponent('Booking Inquiry – '+t)}&body=${encodeURIComponent(m)}`;
+ else{try{navigator.clipboard.writeText(m);}catch(e){}window.open(`https://m.me/${CFG.fb}?text=${encodeURIComponent(m)}`,'_blank');}}
+ 
+ 
+// ===== DESIGN HELPERS =====
+document.documentElement.classList.add('js');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08}):null;
+function obs(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));}
+new MutationObserver(obs).observe(document.body,{childList:true,subtree:true});
+// Cover ng bawat tile (ilagay ang file sa folder "images")
+function renderHome(){
+ $('homeTiles').innerHTML=Object.entries(T).map(([k,t])=>`<div class="tile reveal" style="background:linear-gradient(135deg,#0E6B5A,#06281C)" onclick="showPrices('${k}')"><img src="${esc(PIC.tiles[k])}" alt="${t.title}" onerror="this.style.display='none'"><div><small>${t.sub}</small><h3>${t.title}</h3><span class="from">From ${peso(Math.min(...rows(k).map(r=>r.c)))} / person</span></div></div>`).join('');
+ const names=Object.values(T).flatMap(t=>t.spots.map(x=>x[0]));
+ const line=names.map(n=>`<span>${n}</span><i>✦</i>`).join('');
+ $('marq').innerHTML=line+line;
+}
+ 
+// ===== INIT =====
+$('logoImg').src=PIC.logo;$('aboutImg').src=PIC.about;
+Object.entries(PIC.bg).forEach(([k,v])=>{if(v)document.documentElement.style.setProperty('--img-'+k,'url("'+v+'")');});
+$('fTour').innerHTML=Object.entries(T).map(([k,t])=>`<option value="${k}">${t.title}</option>`).join('');
+$('payBox').innerHTML=CFG.pay.map(p=>`<div class="pay"><b>${p[0]}</b><br>${p[1]}</div>`).join('');
+['tbPhone','cPhone'].forEach(id=>{$(id).href='tel:'+digits;$(id).textContent=CFG.phone;});
+$('cMail').href=$('bMail').href='mailto:'+CFG.email;$('cMail').textContent=CFG.email;
+$('bCall').href='tel:'+digits;$('bText').href='sms:'+digits;
+$('cFb').href=$('bFb').href='https://m.me/'+CFG.fb;
+renderTours();renderDest();renderGallery();renderHome();fillOpts();obs();
+</script>
+</body>
+</html>
+ 
+
+
+
+
+
+
+
+
