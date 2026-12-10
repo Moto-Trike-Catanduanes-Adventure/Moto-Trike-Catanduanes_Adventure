@@ -219,7 +219,7 @@ footer{background:#041E15;color:#9ab8a8;padding:30px 5%;text-align:center;font-s
 <h2 style="color:var(--lime);font-size:40px">Contact & Payment</h2><br>
 <p>📞 Call / Text: <a id="cPhone" href="#"></a><br>✉️ Gmail: <a id="cMail" href="#"></a><br>💬 Facebook: <a id="cFb" href="#" target="_blank">Moto-Trike Catanduanes Adventure</a><br>⏰ Daily 7AM-6PM<br>📍 From Virac Airport & San Andres Port</p>
 <div style="margin-top:14px"><a class="btn sm" id="bCall" href="#">📞 Call</a> <a class="btn sm" id="bText" href="#">💬 Text</a> <a class="btn sm" id="bMail" href="#">✉️ Email</a> <a class="btn sm" id="bFb" href="#" target="_blank">Facebook</a></div>
-<h3 style="margin-top:24px;color:var(--lime)">How to pay</h3><p style="font-size:13px;margin-top:4px">A <b>reservation fee of <span class="resv"></span></b> is required to confirm your booking.<br><b>1)</b> Send your inquiry by Messenger, Gmail or Text.<br><b>2)</b> We confirm your availability.<br><b>3)</b> Pay the reservation fee, then send your proof of payment. Accepted:</p><div id="payBox"></div>
+<h3 style="margin-top:24px;color:var(--lime)">How to pay</h3><p style="font-size:13px;margin-top:4px">A <b>reservation fee of <span class="resv"></span></b> is required to confirm your booking and is <b>deducted from your total</b>.<br><b>1)</b> Send your inquiry by Messenger, Gmail or Text.<br><b>2)</b> We confirm your availability.<br><b>3)</b> Pay the reservation fee, then send your proof of payment. Accepted:</p><div id="payBox"></div>
 <p style="font-size:12px;margin-top:10px;color:#cfe8d6"><b>GCash / MariBank:</b> Send Money to the number above, pay the reservation fee, then send a screenshot of your receipt to our Messenger or by Text.<br><b>Bank Transfer:</b> Transfer to the RCBC account above, then send your proof of payment the same way.</p>
 <p style="font-size:12px;margin-top:12px;color:#cfe8d6">Prices are subject to confirmation upon inquiry and availability. Schedules may change depending on weather, sea conditions, and local advisories.</p></div>
 <div class="form"><h3 style="color:var(--green)">Booking / Inquiry</h3>
@@ -492,7 +492,7 @@ function bookRow(k,i){showPage('contact');$('fTour').value=k;fillOpts(String(i))
 function state(){const k=$('fTour').value,i=+$('fOpt').value,n=Math.max(0,+$('fNights').value||0),d=$('fDrone').checked;
  if(i<0)return{k,quote:true,n,d};const x=rows(k)[i];
  const tour=x.c*x.p,dr=d?droneP(x.p):0,ac=n*accP(x.p)*x.p;return{k,x,tour,dr,ac,n,d,total:tour+dr+ac};}
-function calc(){const s=state(),rv=`<div style="margin-top:10px;font-size:13px">🔒 Reservation fee to confirm booking: <b>${peso(CFG.reservation)}</b></div>`;
+function calc(){const s=state(),rv=`<div style="margin-top:10px;font-size:13px">🔒 Reservation fee to confirm booking: <b>${peso(CFG.reservation)}</b> <span style="color:#7a8a80">(deducted from your total)</span></div>`+(s.quote?'':`<div style="font-size:13px;margin-top:4px">Balance after reservation: <b>${peso(Math.max(0,s.total-CFG.reservation))}</b></div>`);
  $('est').innerHTML=(s.quote?'<b>Group of 13+ pax:</b> please send your inquiry for a customized quotation.':
  `Tour: ${peso(s.x.c)} × ${s.x.p} pax = <b>${peso(s.tour)}</b>${s.d?`<br>Drone shots: <b>${peso(s.dr)}</b>`:''}${s.n?`<br>Accommodation: ${peso(accP(s.x.p))} × ${s.x.p} pax × ${s.n} night(s) = <b>${peso(s.ac)}</b>`:''}<div class="tot">Estimated Total: ${peso(s.total)}</div>`)+rv;}
 function buildMsg(){const s=state(),name=$('fName').value.trim(),num=$('fNum').value.trim();
@@ -501,7 +501,7 @@ function buildMsg(){const s=state(),name=$('fName').value.trim(),num=$('fNum').v
  m+=s.quote?'Group size: 13+ pax (quotation request)\n':`Vehicle: ${s.x.v}\nPax: ${s.x.p}\nTour price: ${peso(s.x.c)}/person\n`;
  if(s.d)m+='Add-on: Drone shots\n';if(s.n)m+=`Accommodation: ${s.n} night(s)\n`;
  if(!s.quote)m+=`Estimated total: ${peso(s.total)}\n`;
- m+=`Reservation fee: ${peso(CFG.reservation)}\nDate/Pickup: ${$('fDate').value}\nName: ${name}\nContact: ${num}\nMessage: ${$('fMsg').value}`;
+ m+=`Reservation fee: ${peso(CFG.reservation)} (deducted from total)\n`+(s.quote?'':`Balance after reservation: ${peso(Math.max(0,s.total-CFG.reservation))}\n`);m+=`Date/Pickup: ${$('fDate').value}\nName: ${name}\nContact: ${num}\nMessage: ${$('fMsg').value}`;
  return{m,t,name,num};}
 let lastMsg='';
 function send(how){const b=buildMsg();if(!b)return;const{m,t}=b;lastMsg=m;saveForm();
