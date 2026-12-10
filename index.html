@@ -232,11 +232,12 @@ footer{background:#041E15;color:#9ab8a8;padding:30px 5%;text-align:center;font-s
 <label>Accommodation nights (0 = none)</label><input id="fNights" type="number" min="0" value="0" oninput="calc()">
 <label>Message</label><textarea id="fMsg" rows="2" placeholder="Other requests"></textarea>
 <div class="est" id="est"></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn gr" onclick="send('fb')">Send via Messenger</button><button class="btn" onclick="send('mail')">Send via Gmail</button><button class="btn alt" onclick="send('sms')">Send via Text</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn gr" onclick="send('fb')">Send via Messenger</button><button class="btn" onclick="send('mail')">Send via Gmail</button><button class="btn alt" onclick="send('sms')">Send via Text</button><button class="btn" id="fAuto" style="display:none;background:linear-gradient(135deg,#1b9e5a,#0B6E58)" onclick="send('auto')">Send Booking Now</button></div>
 <p class="note">Estimate only. Final price is confirmed upon inquiry.</p></div></div></section></div>
 
 <div id="spotModal" class="modal" onclick="closeSpot()"><div class="modal-box" onclick="event.stopPropagation()"><img id="modalImg" src="" alt=""><div class="modal-body"><h2 id="modalTitle" style="font-size:32px"></h2><p id="modalDesc" style="color:#555;font-size:14px;margin-top:8px"></p><p id="modalTour" class="note"></p><br><button class="btn" style="width:100%" id="modalBook">See Prices & Book →</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="closeSpot()">Close</button></div></div></div>
 
+<div id="sendModal" class="modal" onclick="closeSend()"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-body"><h2 style="font-size:28px">Send your booking</h2><p id="sendHint" style="font-size:13px;color:#555;margin-top:6px"></p><textarea id="sendText" rows="9" readonly style="margin-top:12px;font-size:13px"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn gr" onclick="copyTxt($('sendText').value,this)">1. Copy message</button><button class="btn" onclick="openMsgr()">2. Open Messenger</button></div><p class="note">Your details are also saved on this page, so you will not lose them.</p><button class="btn alt" style="width:100%;margin-top:10px" onclick="closeSend()">Close</button></div></div></div>
 <div class="lb" id="lb" onclick="this.classList.remove('active')"><img id="lbImg" alt=""></div>
 
 <footer>© 2026 Moto-Trike Catanduanes Adventure • Discover Catanduanes, Experience the Adventure!</footer>
@@ -250,6 +251,7 @@ const CFG={
  fbLink:'https://www.facebook.com/share/1ENHdWypyA/?mibextid=wwXIfr',   // link ng FB page ng client
  fb:'61588516044317',                          // Page ID ng FB page (para diretso sa Messenger chat)
  reservation:1000,                             // reservation fee para ma-book
+ formEndpoint:'',                               // (optional) Formspree link para AUTOMATIC na dumating sa Gmail ng client ang booking. Tingnan ang instructions.
  // [pangalan, details na makikita, number na macocopy]
  pay:[['GCash','Kenneth Tabo • 0963 152 9942','09631529942'],
       ['MariBank','Kenneth Tabo • 0963 152 9942','09631529942'],
@@ -414,9 +416,9 @@ caramoan:{title:'Caramoan Island Hopping',sub:'Call time 5:00 AM',tag:'Island ad
 note:'Call time: 5:00 AM. Swimming is allowed, subject to weather and local conditions. Island stops are subject to accessibility, weather, and local regulations. Rates for 11–12 pax are subject to confirmation of boat capacity and transportation. Additional boat charges may apply if another boat is required.',
 rates:[['Solo Service',[[1,7500]]],['Tricycle + Boat',[[2,4500],[3,3400]]],['Private Car + Boat',[[4,3300],[5,2800],[6,2500]]],['Tourist Van + Boat',[[7,2800],[8,2600],[9,2400],[10,2300],[11,2200],[12,2100]]]]}
 };
-const DRONE=[['1–2 pax',2000],['3–5 pax',3000],['6–10 pax',4000],['More than 10 pax',5000]];
+const DRONE=[['1–2 pax',1000],['3–5 pax',2000],['6–10 pax',3000],['More than 10 pax',4000]];
 const ACC=[['1 pax',1200],['2 pax',750],['3 pax',650],['4 pax',600],['5 pax',550],['6 pax',500],['7–8 pax',450],['9–10 pax',400],['11–12 pax',350]];
-const droneP=p=>p<=2?2000:p<=5?3000:p<=10?4000:5000;
+const droneP=p=>p<=2?1000:p<=5?2000:p<=10?3000:4000;
 const accP=p=>[1200,750,650,600,550,500,450,450,400,400,350,350][Math.min(p,12)-1];
 const GROUP=[['1–12 pax','Published Price List'],['13–15 pax','Customized Group Rate'],['16–20 pax','Customized Group Rate'],['21–24 pax','Customized Group Rate'],['25 pax and above','Special Group Package – Request a Quotation']];
 const INCL=['Selected transportation service','Driver','Fuel','Parking fees','Service fee','Entrance fees','Environmental fees','Local tour guide fee'];
@@ -427,7 +429,7 @@ const SP={};Object.entries(T).forEach(([k,t])=>t.spots.forEach(([n,d,p],i)=>{SP[
 // ===== HELPERS =====
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const imgTag=(n,extra='')=>{const p=(SP[n]&&SP[n].p)||'';return `<img ${extra} alt="" ${p?`src="${esc(p)}"`:''} onerror="this.onerror=null;this.removeAttribute('src')">`;};
+const imgTag=(n,extra='')=>{const p=PIC.spots[n]||(SP[n]&&SP[n].p)||'';return `<img ${extra} alt="" ${p?`src="${esc(p)}"`:''} onerror="this.onerror=null;this.removeAttribute('src')">`;};
 const li=n=>`<li data-spot="${esc(n)}">${esc(n)} <span>→ View</span></li>`;
 const digits=CFG.phone.replace(/[^\d+]/g,'');
 const fbUrl=()=>CFG.fbLink||(CFG.fb?('https://www.facebook.com/'+CFG.fb):('https://www.facebook.com/search/top?q='+encodeURIComponent(CFG.fbName)));
@@ -479,7 +481,7 @@ function openSpot(n){const s=SP[n];if(!s)return;$('modalTitle').innerText=n;$('m
  curTour=s.k;$('spotModal').classList.add('active');}
 function closeSpot(){$('spotModal').classList.remove('active');}
 $('modalBook').onclick=()=>{closeSpot();showPrices(curTour);};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSpot();closeSend();}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-spot]');if(el)openSpot(el.dataset.spot);});
 
 // ===== BOOKING =====
@@ -493,18 +495,35 @@ function state(){const k=$('fTour').value,i=+$('fOpt').value,n=Math.max(0,+$('fN
 function calc(){const s=state(),rv=`<div style="margin-top:10px;font-size:13px">🔒 Reservation fee to confirm booking: <b>${peso(CFG.reservation)}</b></div>`;
  $('est').innerHTML=(s.quote?'<b>Group of 13+ pax:</b> please send your inquiry for a customized quotation.':
  `Tour: ${peso(s.x.c)} × ${s.x.p} pax = <b>${peso(s.tour)}</b>${s.d?`<br>Drone shots: <b>${peso(s.dr)}</b>`:''}${s.n?`<br>Accommodation: ${peso(accP(s.x.p))} × ${s.x.p} pax × ${s.n} night(s) = <b>${peso(s.ac)}</b>`:''}<div class="tot">Estimated Total: ${peso(s.total)}</div>`)+rv;}
-function send(how){const s=state(),name=$('fName').value.trim(),num=$('fNum').value.trim();
- if(!name||!num){alert('Please enter your name and contact number.');return;}
+function buildMsg(){const s=state(),name=$('fName').value.trim(),num=$('fNum').value.trim();
+ if(!name||!num){alert('Please enter your name and contact number.');return null;}
  const t=T[s.k].title;let m=`Hi Moto-Trike Catanduanes Adventure! I'd like to book the ${t}.\n`;
  m+=s.quote?'Group size: 13+ pax (quotation request)\n':`Vehicle: ${s.x.v}\nPax: ${s.x.p}\nTour price: ${peso(s.x.c)}/person\n`;
  if(s.d)m+='Add-on: Drone shots\n';if(s.n)m+=`Accommodation: ${s.n} night(s)\n`;
  if(!s.quote)m+=`Estimated total: ${peso(s.total)}\n`;
  m+=`Reservation fee: ${peso(CFG.reservation)}\nDate/Pickup: ${$('fDate').value}\nName: ${name}\nContact: ${num}\nMessage: ${$('fMsg').value}`;
+ return{m,t,name,num};}
+let lastMsg='';
+function send(how){const b=buildMsg();if(!b)return;const{m,t}=b;lastMsg=m;saveForm();
  if(how==='mail'){location.href=`mailto:${CFG.email}?subject=${encodeURIComponent('Booking Inquiry – '+t)}&body=${encodeURIComponent(m)}`;}
  else if(how==='sms'){location.href=`sms:${digits}?&body=${encodeURIComponent(m)}`;}
- else{copyTxt(m);window.open(msgUrl(),'_blank');alert('Your inquiry was copied. On our Facebook page, tap Message, paste it in the chat, and press Send.');}}
-
-
+ else if(how==='auto'){postForm(b);}
+ else{$('sendText').value=m;$('sendHint').textContent='Step 1: tap "Copy message". Step 2: tap "Open Messenger". Then paste your message in the chat and press Send.';copyTxt(m);$('sendModal').classList.add('active');}}
+function openMsgr(){copyTxt(lastMsg);window.open(msgUrl()+(CFG.fb?('?text='+encodeURIComponent(lastMsg)):''),'_blank');}
+function closeSend(){$('sendModal').classList.remove('active');}
+function postForm(b){if(!CFG.formEndpoint){alert('Auto-send is not set up yet.');return;}
+ const btn=$('fAuto'),old=btn.textContent;btn.textContent='Sending...';btn.disabled=true;
+ fetch(CFG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:b.name,contact:b.num,_subject:'Booking Inquiry – '+b.t,message:b.m})})
+ .then(r=>{if(!r.ok)throw 0;alert('Your booking inquiry was sent! We will contact you shortly.');})
+ .catch(()=>{alert('Sorry, it could not be sent. Please use Messenger, Gmail or Text instead.');})
+ .finally(()=>{btn.textContent=old;btn.disabled=false;});}
+const FORM_IDS=['fTour','fOpt','fName','fNum','fDate','fNights','fMsg'];
+function saveForm(){try{const o={};FORM_IDS.forEach(i=>o[i]=$(i).value);o.fDrone=$('fDrone').checked;localStorage.setItem('mt_form',JSON.stringify(o));}catch(e){}}
+function restoreForm(){try{const o=JSON.parse(localStorage.getItem('mt_form')||'null');if(!o)return;
+ if(o.fTour&&T[o.fTour]){$('fTour').value=o.fTour;fillOpts();}
+ FORM_IDS.forEach(i=>{if(i!=='fTour'&&o[i]!==undefined)$(i).value=o[i];});$('fDrone').checked=!!o.fDrone;calc();}catch(e){}}
+document.querySelector('.form').addEventListener('input',saveForm);
+document.querySelector('.form').addEventListener('change',saveForm);
 
 // ===== DESIGN HELPERS =====
 document.documentElement.classList.add('js');
@@ -529,7 +548,7 @@ document.querySelectorAll('.resv').forEach(e=>e.textContent=peso(CFG.reservation
 $('cMail').href=$('bMail').href='mailto:'+CFG.email;$('cMail').textContent=CFG.email;
 $('bCall').href='tel:'+digits;$('bText').href='sms:'+digits;
 $('cFb').href=$('bFb').href=fbUrl();
-renderTours();renderDest();renderGallery();renderHome();fillOpts();obs();
+renderTours();renderDest();renderGallery();renderHome();fillOpts();restoreForm();if(CFG.formEndpoint)$('fAuto').style.display='';obs();
 </script>
 </body>
 </html>
